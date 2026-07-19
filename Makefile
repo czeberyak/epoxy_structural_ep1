@@ -1,9 +1,9 @@
 # Makefile для автоматизации R&D-пайплайна EP-1 (Epoxy Structural Adhesives)
 
 # Определение переменных
-PYTHON = venv/bin/python
-PIP = venv/bin/pip
-STREAMLIT = venv/bin/streamlit
+PYTHON = .venv/bin/python
+PIP = .venv/bin/pip
+STREAMLIT = .venv/bin/streamlit
 
 .PHONY: all venv install lint format test run-doe run-pipeline clean help
 
@@ -12,7 +12,7 @@ all: install run-doe
 # Создание виртуального окружения
 venv:
 	@echo "🚀 Создание виртуального окружения..."
-	python3 -m venv venv
+	python3 -m venv .venv
 
 # Установка зависимостей проекта
 install: venv

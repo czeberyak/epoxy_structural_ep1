@@ -1,15 +1,58 @@
-# Python & Venv
+# ==========================================
+# Python & Virtual Environments
+# ==========================================
 .venv/
+venv/
+env/
 __pycache__/
 *.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
 *.env
 
-# Data (если сырые PDF и тяжелые CSV не нужны в репозитории)
-# data/01_raw/
-# data/02_interim/
+# ==========================================
+# Data & Reports
+# ==========================================
+# Исключаем сырые данные (PDF, тяжелые логи), 
+# но НЕ трогаем data/03_processed/ (там лежат нужные .pickle модели)
+data/01_raw/
+data/02_interim/
 
+# Исключаем тяжелый файл, который регенерируется make run-pipeline
+reports/grid_search_ranked.csv
+
+# ==========================================
 # Jupyter
+# ==========================================
 .ipynb_checkpoints/
 
-# OS
+# ==========================================
+# IDE & Editors
+# ==========================================
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Testing, Linting & Caches
+# ==========================================
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# OS generated files
+# ==========================================
 .DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
