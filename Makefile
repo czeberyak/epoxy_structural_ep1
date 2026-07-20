@@ -12,7 +12,7 @@ all: install run-doe
 # Создание виртуального окружения
 venv:
 	@echo "🚀 Создание виртуального окружения..."
-	python3 -m venv .venv
+	python3 -m venv venv
 
 # Установка зависимостей проекта
 install: venv

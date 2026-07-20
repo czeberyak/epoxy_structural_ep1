@@ -1,0 +1,83 @@
+{
+  "_meta": {
+    "description": "Ландшафт публичных патентов Henkel/3M/Sika в области toughening-механизмов структурных эпоксидных клеев. НАЙДЕНО через публичный поиск (Google Patents, Justia, USPTO) 19.07.2026.",
+    "search_date": "2026-07-19",
+    "search_tools": ["web_search", "Google Patents (patents.google.com)", "Justia Patents (patents.justia.com)", "USPTO (image-ppubs.uspto.gov)"],
+    "disclaimer": "ЭТО НЕ ЮРИДИЧЕСКОЕ FTO-ЗАКЛЮЧЕНИЕ. Это тематическая карта публичного патентного ландшафта для инженерной осведомлённости при выборе направления рецептуры. Оценка реальной свободы использования (freedom-to-operate) конкретной рецептуры требует полнотекстового анализа формулы изобретения (claims), а не только реферата, патентным поверенным. Ни один вывод ниже не является утверждением о нарушении или отсутствии нарушения какого-либо патента."
+  },
+  "patents": [
+    {
+      "assignee": "Henkel",
+      "patent_number": "US8088245B2",
+      "title": "Structural epoxy resins containing core-shell rubbers",
+      "url": "https://patents.google.com/patent/US8088245B2/en",
+      "theme": "core_shell_rubber_toughening",
+      "summary_paraphrased": "Описывает структурные эпоксидные клеи, где ударная вязкость достигается сочетанием core-shell резины (CSR) и растворимого каучука; в примерах фигурируют суммарные уровни каучука порядка нескольких процентов и уровни CSR в диапазоне около 8-12 масс.% и выше.",
+      "relevance_note": "Диапазон % CSR в примерах патента частично перекрывается с диапазоном модификатора в нашей DOE-матрице (0-20%). Не означает нарушение - зависит от точной формулы изобретения и конкретной химии CSR."
+    },
+    {
+      "assignee": "Henkel",
+      "patent_number": "US7919555",
+      "title": "Epoxy compositions having improved impact resistance",
+      "url": "https://www.freepatentsonline.com/7919555.html",
+      "theme": "core_shell_rubber_toughening",
+      "summary_paraphrased": "Комбинирует core-shell резину с дополнительным вспомогательным модификатором ударной вязкости (в т.ч. эпоксидным форполимером на основе амин-терминированного полиэфира) и латентным теплоактивируемым отвердителем; отверждение в примерах - 180°C/30 мин.",
+      "relevance_note": "Использует heat-activated latent curing agent (напр. DICY) и высокотемпературный быстрый цикл отверждения - отличается от нашей RT-cure модели (Epon828/IPDA), но тематически (CSR + вспомогательный модификатор) пересекается."
+    },
+    {
+      "assignee": "Henkel AG & Co. KGaA",
+      "patent_number": "US2024/0417605 A1",
+      "title": "Epoxy structural adhesives resistant to uncured and cured humidity exposure",
+      "url": "https://www.freepatentsonline.com/y2024/0417605.html",
+      "theme": "core_shell_rubber_toughening",
+      "summary_paraphrased": "Однокомпонентный (не двухкомпонентный, как у нас) клей: core-shell резина в комбинации с карбоксил-терминированным бутадиеновым каучуком (CTB/CTBN), теплоактивируемым отвердителем на основе DICY и опциональным блокированным полиуретановым модификатором.",
+      "relevance_note": "1K-система (heat-cure DICY), не 2K RT-amine - более отдалённая тема по механизму отверждения, но подтверждает активное использование CSR+CTBN комбинаций Henkel в структурных клеях."
+    },
+    {
+      "assignee": "Henkel AG & Co. KGaA",
+      "patent_number": "US2023/0058263 A1",
+      "title": "Two-part thermal conductive epoxy adhesive composition",
+      "url": "https://www.freepatentsonline.com/y2023/0058263.html",
+      "theme": "core_shell_rubber_toughening",
+      "summary_paraphrased": "Двухкомпонентный состав с CSR- или жидкокаучуковым упрочнением эпоксидной смолы плюс теплопроводный наполнитель; упоминает типовые коммерческие toughened-смолы как компонент.",
+      "relevance_note": "2K-система, ближе по архитектуре к нашей, но с акцентом на теплопроводность (другой наполнитель/другая цель), а не на Tg/LSS-оптимизацию для БПЛА."
+    },
+    {
+      "assignee": "3M Innovative Properties Co",
+      "patent_number": "EP1141071A2",
+      "title": "High strength epoxy adhesive and uses thereof",
+      "url": "https://patents.google.com/patent/EP1141071A2/en",
+      "theme": "high_temperature_service_range",
+      "summary_paraphrased": "Составы, ориентированные на применения, где рабочая температура связанного изделия существенно выше и/или ниже комнатной (напр. автомобильные условия эксплуатации) - то есть акцент на устойчивость свойств в широком температурном диапазоне, а не только пиковую LSS при 23°C.",
+      "relevance_note": "Прямо перекликается с нашим требованием Tg>80°C для БПЛА-применений (широкий рабочий диапазон), но заявлен в 1999-2001 - вероятно, срок действия патента (обычно 20 лет с даты подачи) истёк или близок к истечению; требует отдельной проверки актуального правового статуса."
+    },
+    {
+      "assignee": "Sika Technology AG",
+      "patent_number": "US2017/0240687 A1",
+      "title": "Polyester Prepolymers as Impact Modifiers in Epoxy Formulations",
+      "url": "https://patents.justia.com/patent/20170240687",
+      "theme": "blocked_isocyanate_pu_toughening",
+      "summary_paraphrased": "Модификатор ударной вязкости на основе полиуретанового форполимера с блокированными изоцианатными группами (продукт полиизоцианата и полиэфирного полиола, блокированный ароматическим гидроксилсодержащим соединением) - альтернатива core-shell резине.",
+      "relevance_note": "Ключевое отличие от Henkel: Sika в этой части портфеля делает ставку на PU/blocked-isocyanate химию модификации, а не на CSR. Разный toughening-механизм при близкой цели (ударная вязкость + коррозионная стойкость)."
+    },
+    {
+      "assignee": "Sika Technology AG",
+      "patent_number": "US2018/0022859 A1",
+      "title": "Improved Low-Temperature Impact Resistance in PTMEG-Based Polyurethane Impact Modifiers",
+      "url": "https://patents.justia.com/patent/20180022859",
+      "theme": "blocked_isocyanate_pu_toughening",
+      "summary_paraphrased": "Развитие той же PU-модификаторной линии: изоцианат-терминированный полимер на основе политетраметиленэфиргликоля (PTMEG, ≥95% от полиолов) для улучшения низкотемпературной ударной вязкости/crash-resistance структурных эпоксидных клеев.",
+      "relevance_note": "Подтверждает системную (не единичную) ставку Sika на PTMEG-based blocked-isocyanate toughening как отдельное семейство патентов, вероятно продолжающее развиваться."
+    }
+  ],
+  "thematic_summary": {
+    "core_shell_rubber_toughening": {
+      "primary_assignee_in_this_sample": "Henkel",
+      "note": "Наш проект (Приоритет 1-2) использует именно CSR-модификатор в DOE (0-20%) - тематически ближе всего к патентному кластеру Henkel из этой выборки."
+    },
+    "blocked_isocyanate_pu_toughening": {
+      "primary_assignee_in_this_sample": "Sika",
+      "note": "Альтернативный механизм toughening, которым мы в текущей рецептуре не пользуемся - не создаёт прямого пересечения по этой оси, но полезен как запасное направление, если CSR-путь окажется патентно тесным."
+    }
+  }
+}

@@ -1,58 +1,22 @@
-# ==========================================
-# Python & Virtual Environments
-# ==========================================
+# Python & Venv
 .venv/
 venv/
-env/
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-*.egg
-*.egg-info/
-dist/
-build/
 *.env
+.pytest_cache/
 
-# ==========================================
-# Data & Reports
-# ==========================================
-# Исключаем сырые данные (PDF, тяжелые логи), 
-# но НЕ трогаем data/03_processed/ (там лежат нужные .pickle модели)
-data/01_raw/
-data/02_interim/
+# Data (если сырые PDF и тяжелые CSV не нужны в репозитории)
+# data/01_raw/
+# data/02_interim/
 
-# Исключаем тяжелый файл, который регенерируется make run-pipeline
+# Полный grid search (~24 МБ, 125k строк) — переиспроизводимый артефакт
+# (`make run-pipeline`), не коммитим. rsm_*.pickle в data/03_processed/
+# НЕ игнорируем — они нужны streamlit_app.py в рантайме на Streamlit Cloud.
 reports/grid_search_ranked.csv
 
-# ==========================================
 # Jupyter
-# ==========================================
 .ipynb_checkpoints/
 
-# ==========================================
-# IDE & Editors
-# ==========================================
-.idea/
-.vscode/
-*.swp
-*.swo
-*~
-
-# ==========================================
-# Testing, Linting & Caches
-# ==========================================
-.pytest_cache/
-.mypy_cache/
-.coverage
-htmlcov/
-
-# ==========================================
-# OS generated files
-# ==========================================
+# OS
 .DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-Thumbs.db
