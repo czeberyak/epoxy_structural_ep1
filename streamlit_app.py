@@ -13,8 +13,8 @@ notebooks/03_surrogate_rsm.ipynb) - proof-of-concept демонстрация
 публичного поиска, не юридическое FTO-заключение.
 
 Запуск:  streamlit run streamlit_app.py   (или `make streamlit`)
-Требует: data/03_processed/rsm_{tg,lss}_model.pickle (`make run-pipeline`)
-         data/01_raw/competitor_tds_reference.json, patent_landscape.json
+Требует: data/01_raw/competitor_tds_reference.json, patent_landscape.json
+         (RSM-модели обучаются при старте приложения, pickle не нужен)
 """
 
 import sys
@@ -26,12 +26,16 @@ if str(_PROJECT_ROOT) not in sys.path:
 
 import pandas as pd
 import matplotlib.pyplot as plt
-import statsmodels.api as sm
 import streamlit as st
 
-from src.analysis.doe_generator import FACTOR_RANGES
+from src.analysis.doe_generator import FACTOR_RANGES, generate_bbd_matrix
 from src.features.stoichiometry import RESINS, HARDENERS, formulation_per_100g
-from src.models.surrogate import desirability_larger_is_better, overall_desirability
+from src.models.surrogate import (
+    desirability_larger_is_better,
+    overall_desirability,
+    generate_synthetic_measurements,
+    fit_rsm,
+)
 from src.data_collection.parser import load_reference_dataset
 from src.data_collection.patent_analyzer import (
     load_patent_landscape,
@@ -65,12 +69,17 @@ def _encode(x: float, low: float, high: float) -> float:
 
 @st.cache_resource
 def load_models():
-    processed_dir = _PROJECT_ROOT / "data" / "03_processed"
-    tg_path = processed_dir / "rsm_tg_model.pickle"
-    lss_path = processed_dir / "rsm_lss_model.pickle"
-    if not tg_path.exists() or not lss_path.exists():
-        return None, None
-    return sm.load(str(tg_path)), sm.load(str(lss_path))
+    """Обучает суррогатные RSM-модели при старте приложения.
+
+    Те же шаги, что в notebooks/03_surrogate_rsm.ipynb: BBD (15 точек) ->
+    синтетические измерения (seed=42) -> квадратичная RSM. Pickle не
+    используется: сохранённые модели statsmodels, обученные через формулы,
+    не переносятся между версиями библиотеки (AttributeError: model_spec).
+    Обучение на 15 точках занимает миллисекунды и детерминировано.
+    """
+    doe_df = generate_bbd_matrix(center_points=3)
+    lab_df = generate_synthetic_measurements(doe_df, seed=42)
+    return fit_rsm(lab_df, "Tg_C"), fit_rsm(lab_df, "LSS_MPa")
 
 
 @st.cache_data
@@ -90,16 +99,6 @@ def load_patents():
 
 
 tg_model, lss_model = load_models()
-models_loaded = tg_model is not None and lss_model is not None
-
-if not models_loaded:
-    st.error(
-        "RSM-модели не найдены в `data/03_processed/`. Запустите "
-        "`make run-pipeline` (или `python scripts/run_pipeline.py`), "
-        "чтобы сгенерировать `rsm_tg_model.pickle` и `rsm_lss_model.pickle`, "
-        "затем перезапустите приложение."
-    )
-    st.stop()
 
 tab_calc, tab_bench, tab_patents = st.tabs(
     ["🧮 Калькулятор рецептуры", "📊 Конкурентный бенчмарк", "📜 Патентный ландшафт"]
